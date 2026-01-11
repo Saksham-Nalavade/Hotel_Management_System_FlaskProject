@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Add New Room</h2>
+<form method="post" class="w-50">
+<input class="form-control mb-2" name="room_number" placeholder="Room Number" required>
+<input class="form-control mb-2" name="type" placeholder="Room Type" required>
+<input class="form-control mb-2" name="price" placeholder="Price" required>
+<button class="btn btn-success">Add Room</button>
+</form>
+{% endblock %}

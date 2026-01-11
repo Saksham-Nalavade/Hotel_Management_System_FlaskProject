@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Rooms</h2>
+<a href="/add-room" class="btn btn-primary mb-3">+ Add Room</a>
+
+<table class="table table-bordered">
+<tr><th>ID</th><th>Number</th><th>Type</th><th>Price</th><th>Status</th><th>Action</th></tr>
+
+{% for r in rooms %}
+<tr>
+<td>{{r[0]}}</td><td>{{r[1]}}</td><td>{{r[2]}}</td><td>{{r[3]}}</td><td>{{r[4]}}</td>
+<td>
+{% if r[4]=="Available" %}
+<a href="/book-room/{{r[0]}}" class="btn btn-success btn-sm">Book</a>
+{% else %}
+<button class="btn btn-secondary btn-sm" disabled>Booked</button>
+{% endif %}
+</td>
+</tr>
+{% endfor %}
+</table>
+{% endblock %}

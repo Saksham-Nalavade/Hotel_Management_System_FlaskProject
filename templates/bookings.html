@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Bookings</h2>
+<table class="table table-bordered">
+<tr><th>ID</th><th>Name</th><th>Mobile</th><th>Room</th><th>Check In</th><th>Check Out</th><th>Action</th></tr>
+
+{% for b in bookings %}
+<tr>
+<td>{{b[0]}}</td><td>{{b[1]}}</td><td>{{b[2]}}</td><td>{{b[3]}}</td>
+<td>{{b[4]}}</td><td>{{b[5]}}</td>
+<td>
+{% if not b[5] %}
+<a href="/checkout/{{b[0]}}" class="btn btn-warning btn-sm">Checkout</a>
+{% else %}
+<span class="text-success">Completed</span>
+{% endif %}
+</td>
+</tr>
+{% endfor %}
+</table>
+{% endblock %}

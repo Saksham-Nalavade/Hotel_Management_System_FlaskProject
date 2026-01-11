@@ -1,0 +1,15 @@
+<nav class="navbar navbar-dark bg-dark px-3">
+    <a class="navbar-brand fs-3 text-warning">🏨 Hotel System</a>
+
+    <div>
+        <a href="/" class="btn btn-light btn-sm">Home</a>
+        {% if session.get('user') %}
+        <a href="/rooms" class="btn btn-light btn-sm">Rooms</a>
+        <a href="/bookings" class="btn btn-light btn-sm">Bookings</a>
+        <a href="/logout" class="btn btn-danger btn-sm">Logout</a>
+        {% else %}
+        <a href="/login" class="btn btn-light btn-sm">Login</a>
+        <a href="/register" class="btn btn-light btn-sm">Register</a>
+        {% endif %}
+    </div>
+</nav>
